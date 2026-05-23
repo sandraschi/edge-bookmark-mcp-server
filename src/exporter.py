@@ -45,11 +45,11 @@ class TemplateLoader(BaseLoader):
     """Custom template loader for export templates."""
     
     def __init__(self, templates: Dict[str, str]):
-        self.templates = templates
+        self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ates = templates
     
     def get_source(self, environment, template):
-        if template in self.templates:
-            source = self.templates[template]
+        if template in self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ates:
+            source = self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ates[template]
             return source, None, lambda: True
         raise Exception(f"Template {template} not found")
 
@@ -66,10 +66,10 @@ class BookmarkExporter:
         }
         
         # Initialize templates
-        self.templates = self._initialize_templates()
-        self.template_env = None
+        self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ates = self._initialize_templates()
+        self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env = None
         if JINJA2_AVAILABLE:
-            self.template_env = Environment(loader=TemplateLoader(self.templates))
+            self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env = Environment(loader=TemplateLoader(self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ates))
         
         logger.info(f"📤 BookmarkExporter initialized (pandas: {PANDAS_AVAILABLE}, jinja2: {JINJA2_AVAILABLE})")
     
@@ -474,8 +474,8 @@ class BookmarkExporter:
         else:
             template_name = 'modern_html'
         
-        if JINJA2_AVAILABLE and self.template_env:
-            template = self.template_env.get_template(template_name)
+        if JINJA2_AVAILABLE and self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env:
+            template = self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env.get_template(template_name)
             html_content = template.render(**template_data)
         else:
             # Fallback to basic HTML generation
@@ -555,8 +555,8 @@ class BookmarkExporter:
             'bookmarks': bookmarks
         }
         
-        if JINJA2_AVAILABLE and self.template_env:
-            template = self.template_env.get_template('xml_export')
+        if JINJA2_AVAILABLE and self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env:
+            template = self.env = Environment(loader=TemplateLoader(self.templates), autoescape=True)ate_env.get_template('xml_export')
             xml_content = template.render(**template_data)
         else:
             # Basic XML generation
