@@ -69,7 +69,7 @@ class BookmarkExporter:
         self.templates = self._initialize_templates()
         self.template_env = None
         if JINJA2_AVAILABLE:
-            self.template_env = Environment(loader=TemplateLoader(self.templates))
+            self.template_env = Environment(loader=TemplateLoader(self.templates), autoescape=True)
         
         logger.info(f"📤 BookmarkExporter initialized (pandas: {PANDAS_AVAILABLE}, jinja2: {JINJA2_AVAILABLE})")
     
